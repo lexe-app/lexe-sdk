@@ -415,6 +415,7 @@ mod test {
                 message: None,
                 personal_note: None,
                 metadata: None,
+                fee_limit: None,
             };
             let _: Payment = wallet.pay(req).await.unwrap();
 
@@ -463,6 +464,7 @@ mod test {
                 partner_prop_fee: Some(Ppm::try_from(10_000).unwrap()),
                 partner_base_fee: Some(Amount::from_sats_u32(10)),
                 metadata: Some(r#"{"order_id":"abc123"}"#.parse().unwrap()),
+                fee_limit: None,
             };
             let _: Payment = wallet.pay_invoice(req).await.unwrap();
 
@@ -486,6 +488,7 @@ mod test {
                 message: None,
                 personal_note: None,
                 metadata: None,
+                fee_limit: None,
             };
             let _: Payment = wallet.pay_offer(req).await.unwrap();
 
@@ -517,6 +520,7 @@ mod test {
                 client_payment_id: Some(client_payment_id),
                 personal_note: None,
                 metadata: None,
+                fee_limit: None,
             };
             let _: Payment = wallet.pay_onchain(req).await.unwrap();
 
@@ -526,6 +530,7 @@ mod test {
                 address,
                 amount: Amount::from_sats_u32(10_000),
                 client_payment_id: None,
+                fee_limit: None,
             };
             let PayOnchainPreflightResponse {
                 high_fees,
@@ -548,6 +553,7 @@ mod test {
                 partner_prop_fee: Some(Ppm::try_from(10_000).unwrap()),
                 partner_base_fee: Some(Amount::from_sats_u32(10)),
                 metadata: None,
+                fee_limit: None,
             };
             let _: Payment = wallet.pay_lnurl(req).await.unwrap();
 
