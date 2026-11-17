@@ -62,8 +62,8 @@ mod test {
                 WithdrawLnurlRequest,
             },
             payment::{
-                ClientPaymentId, LnClaimId, OfferId, Order, Payment,
-                PaymentCreatedIndex, PaymentDirection, PaymentFilter,
+                ClientPaymentId, LnClaimId, OfferId, OpaqueMetadata, Order,
+                Payment, PaymentCreatedIndex, PaymentDirection, PaymentFilter,
                 PaymentHash, PaymentId, PaymentKind, PaymentPreimage,
                 PaymentRail, PaymentSecret, PaymentStatus, PaymentUpdatedIndex,
             },
@@ -414,6 +414,7 @@ mod test {
                 amount: None,
                 message: None,
                 personal_note: None,
+                metadata: None,
             };
             let _: Payment = wallet.pay(req).await.unwrap();
 
@@ -427,6 +428,7 @@ mod test {
                 partner_pk: None,
                 partner_prop_fee: None,
                 partner_base_fee: None,
+                metadata: None,
             };
             let CreateInvoiceResponse {
                 index,
@@ -460,6 +462,7 @@ mod test {
                 partner_pk: Some(partner_pk),
                 partner_prop_fee: Some(Ppm::new(10_000)),
                 partner_base_fee: Some(Amount::from_sats_u32(10)),
+                metadata: Some(r#"{"order_id":"abc123"}"#.parse().unwrap()),
             };
             let _: Payment = wallet.pay_invoice(req).await.unwrap();
 
@@ -482,6 +485,7 @@ mod test {
                 client_payment_id: Some(client_payment_id),
                 message: None,
                 personal_note: None,
+                metadata: None,
             };
             let _: Payment = wallet.pay_offer(req).await.unwrap();
 
@@ -512,6 +516,7 @@ mod test {
                 priority: Some(ConfirmationPriority::Normal),
                 client_payment_id: Some(client_payment_id),
                 personal_note: None,
+                metadata: None,
             };
             let _: Payment = wallet.pay_onchain(req).await.unwrap();
 
@@ -542,6 +547,7 @@ mod test {
                 partner_pk: Some(partner_pk),
                 partner_prop_fee: Some(Ppm::new(10_000)),
                 partner_base_fee: Some(Amount::from_sats_u32(10)),
+                metadata: None,
             };
             let _: Payment = wallet.pay_lnurl(req).await.unwrap();
 
@@ -552,6 +558,7 @@ mod test {
                 amount: Some(Amount::from_sats_u32(1000)),
                 description: None,
                 personal_note: None,
+                metadata: None,
             };
             let _: Payment = wallet.withdraw_lnurl(req).await.unwrap();
 
@@ -630,6 +637,7 @@ mod test {
                 payer_name,
                 message,
                 personal_note,
+                metadata,
                 priority,
                 expires_at,
                 finalized_at,
@@ -654,6 +662,7 @@ mod test {
             let _: Option<Ppm> = partner_prop_fee;
             let _: Option<Amount> = partner_base_fee;
             let _: PaymentStatus = status;
+            let _: Option<OpaqueMetadata> = metadata;
             let _: String = status_msg;
             let _: Option<Arc<Address<NetworkUnchecked>>> = address;
             let _: Option<Arc<Invoice>> = invoice;

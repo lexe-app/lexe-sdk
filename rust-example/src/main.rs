@@ -145,6 +145,7 @@ async fn run() -> anyhow::Result<()> {
         partner_pk: None,
         partner_prop_fee: None,
         partner_base_fee: None,
+        metadata: None,
     };
     let invoice_resp = wallet
         .create_invoice(create_invoice_req)
