@@ -69,7 +69,7 @@ mod test {
             },
             util::{Ppm, TimestampMs},
         },
-        util::{ed25519, ByteArray},
+        util::{ed25519, ByteArray, NostrPk},
         wallet::LexeWallet,
     };
 
@@ -634,6 +634,7 @@ mod test {
                 invoice,
                 tx,
                 client_pk,
+                nwc_client_pk,
                 payer_name,
                 message,
                 personal_note,
@@ -668,6 +669,7 @@ mod test {
             let _: Option<Arc<Invoice>> = invoice;
             let _: Option<Arc<Transaction>> = tx;
             let _: Option<ed25519::PublicKey> = client_pk;
+            let _: Option<NostrPk> = nwc_client_pk;
             let _: Option<String> = payer_name;
             let _: Option<String> = message;
             let _: Option<String> = personal_note;
