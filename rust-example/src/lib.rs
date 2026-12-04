@@ -460,7 +460,7 @@ mod test {
                 lud12_comment: None,
                 personal_note: Some("Test payment".to_string()),
                 partner_pk: Some(partner_pk),
-                partner_prop_fee: Some(Ppm::new(10_000)),
+                partner_prop_fee: Some(Ppm::try_from(10_000).unwrap()),
                 partner_base_fee: Some(Amount::from_sats_u32(10)),
                 metadata: Some(r#"{"order_id":"abc123"}"#.parse().unwrap()),
             };
@@ -545,7 +545,7 @@ mod test {
                 message: None,
                 personal_note: None,
                 partner_pk: Some(partner_pk),
-                partner_prop_fee: Some(Ppm::new(10_000)),
+                partner_prop_fee: Some(Ppm::try_from(10_000).unwrap()),
                 partner_base_fee: Some(Amount::from_sats_u32(10)),
                 metadata: None,
             };
