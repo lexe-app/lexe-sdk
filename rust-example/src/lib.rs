@@ -868,10 +868,12 @@ mod test {
             // get_user_settings
             let UserSettings {
                 auto_withdraw_destination,
+                auto_withdraw_paused,
                 auto_withdraw_threshold,
                 preferred_fiat_currency,
             } = wallet.get_user_settings().await.unwrap();
             let _: Option<AutoWithdrawDestination> = auto_withdraw_destination;
+            let _: bool = auto_withdraw_paused;
             let _: Option<Amount> = auto_withdraw_threshold;
             let _: Option<String> = preferred_fiat_currency;
 
@@ -882,6 +884,7 @@ mod test {
                 new_auto_withdraw_destination: Some(Some(
                     AutoWithdrawDestination::Address { address },
                 )),
+                new_auto_withdraw_paused: Some(false),
                 new_auto_withdraw_threshold: Some(Some(threshold)),
                 new_preferred_fiat_currency: Some("USD".to_owned()),
             };
